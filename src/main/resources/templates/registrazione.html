@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="it"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Registrazione | Diario Professionale</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+</head>
+
+<body class="auth-body registration-body">
+
+<main class="registration-page">
+
+    <div class="container">
+
+        <div class="registration-card">
+
+            <div class="row g-0">
+
+                <!-- PANNELLO INFORMATIVO -->
+                <aside class="col-xl-4 d-none d-xl-flex registration-side-panel">
+
+                    <div class="registration-side-content">
+
+                        <a class="auth-brand"
+                           th:href="@{/}">
+
+                            <span class="auth-brand-mark">
+                                <i class="bi bi-journal-bookmark-fill"></i>
+                            </span>
+
+                            <span>
+                                <strong>Diario Professionale</strong>
+                                <small>Profilo e competenze</small>
+                            </span>
+
+                        </a>
+
+                        <div class="registration-side-heading">
+
+                            <span class="auth-brand-eyebrow">
+                                Crea il tuo profilo
+                            </span>
+
+                            <h1>
+                                Inizia a costruire il tuo percorso.
+                            </h1>
+
+                            <p>
+                                Inserisci i dati essenziali per accedere
+                                al diario professionale e organizzare
+                                esperienze, formazione e competenze.
+                            </p>
+
+                        </div>
+
+                        <div class="registration-steps">
+
+                            <div class="registration-step active">
+
+                                <span class="registration-step-number">
+                                    1
+                                </span>
+
+                                <div>
+                                    <strong>Dati di accesso</strong>
+                                    <small>
+                                        Email, username e password
+                                    </small>
+                                </div>
+
+                            </div>
+
+                            <div class="registration-step">
+
+                                <span class="registration-step-number">
+                                    2
+                                </span>
+
+                                <div>
+                                    <strong>Dati anagrafici</strong>
+                                    <small>
+                                        Informazioni personali
+                                    </small>
+                                </div>
+
+                            </div>
+
+                            <div class="registration-step">
+
+                                <span class="registration-step-number">
+                                    3
+                                </span>
+
+                                <div>
+                                    <strong>Diario professionale</strong>
+                                    <small>
+                                        Studi, esperienze e documenti
+                                    </small>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="registration-side-note">
+
+                            <i class="bi bi-shield-check"></i>
+
+                            <div>
+                                <strong>I tuoi dati restano organizzati</strong>
+
+                                <p>
+                                    Potrai aggiornare successivamente
+                                    le informazioni dal tuo profilo personale.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </aside>
+
+                <!-- FORM -->
+                <section class="col-xl-8 registration-form-panel">
+
+                    <div class="registration-mobile-header d-xl-none">
+
+                        <a class="auth-brand"
+                           th:href="@{/}">
+
+                            <span class="auth-brand-mark">
+                                <i class="bi bi-journal-bookmark-fill"></i>
+                            </span>
+
+                            <span>
+                                <strong>Diario Professionale</strong>
+                                <small>Profilo e competenze</small>
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                    <div class="registration-form-wrapper">
+
+                        <header class="registration-heading">
+
+                            <div>
+
+                                <span class="section-eyebrow">
+                                    Nuovo account
+                                </span>
+
+                                <h2>
+                                    Crea il tuo profilo
+                                </h2>
+
+                                <p>
+                                    Compila i campi richiesti per accedere
+                                    al diario professionale.
+                                </p>
+
+                            </div>
+
+                            <a class="registration-login-link"
+                               th:href="@{/login}">
+
+                                Hai già un account?
+
+                                <strong>Accedi</strong>
+
+                            </a>
+
+                        </header>
+
+                        <div th:if="${errore}"
+                             class="alert alert-danger auth-alert"
+                             role="alert">
+
+                            <i class="bi bi-exclamation-circle-fill"></i>
+
+                            <span th:text="${errore}">
+                                Errore durante la registrazione.
+                            </span>
+
+                        </div>
+
+                        <form th:action="@{/registrazione}"
+                              th:object="${utente}"
+                              method="post"
+                              class="registration-form">
+
+                            <!-- DATI DI ACCESSO -->
+                            <section class="registration-form-section">
+
+                                <div class="registration-section-heading">
+
+                                    <span class="registration-section-icon">
+                                        <i class="bi bi-key"></i>
+                                    </span>
+
+                                    <div>
+                                        <h3>Dati di accesso</h3>
+
+                                        <p>
+                                            Le credenziali che utilizzerai
+                                            per entrare nella piattaforma.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <div class="row g-4">
+
+                                    <div class="col-md-6">
+
+                                        <label for="email"
+                                               class="form-label">
+
+                                            Email
+
+                                            <span class="required-mark">*</span>
+
+                                        </label>
+
+                                        <div class="auth-input-group">
+
+                                            <span class="auth-input-icon">
+                                                <i class="bi bi-envelope"></i>
+                                            </span>
+
+                                            <input
+                                                id="email"
+                                                type="email"
+                                                class="form-control auth-input"
+                                                th:field="*{email}"
+                                                placeholder="nome@esempio.it"
+                                                autocomplete="email"
+                                                required>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <label for="username"
+                                               class="form-label">
+
+                                            Username
+
+                                            <span class="required-mark">*</span>
+
+                                        </label>
+
+                                        <div class="auth-input-group">
+
+                                            <span class="auth-input-icon">
+                                                <i class="bi bi-person"></i>
+                                            </span>
+
+                                            <input
+                                                id="username"
+                                                type="text"
+                                                class="form-control auth-input"
+                                                th:field="*{username}"
+                                                placeholder="Scegli uno username"
+                                                autocomplete="username"
+                                                required>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-12">
+
+                                        <label for="password"
+                                               class="form-label">
+
+                                            Password
+
+                                            <span class="required-mark">*</span>
+
+                                        </label>
+
+                                        <div class="auth-input-group">
+
+                                            <span class="auth-input-icon">
+                                                <i class="bi bi-lock"></i>
+                                            </span>
+
+                                            <input
+                                                id="password"
+                                                type="password"
+                                                class="form-control auth-input auth-password-input"
+                                                th:field="*{password}"
+                                                placeholder="Inserisci una password"
+                                                autocomplete="new-password"
+                                                required>
+
+                                            <button
+                                                id="passwordToggle"
+                                                class="auth-password-toggle"
+                                                type="button"
+                                                aria-label="Mostra password"
+                                                title="Mostra password">
+
+                                                <i id="passwordToggleIcon"
+                                                   class="bi bi-eye"></i>
+
+                                            </button>
+
+                                        </div>
+
+                                        <div class="registration-field-help">
+
+                                            <i class="bi bi-info-circle"></i>
+
+                                            Utilizza una password difficile
+                                            da indovinare.
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </section>
+
+                            <!-- DATI ANAGRAFICI -->
+                            <section class="registration-form-section">
+
+                                <div class="registration-section-heading">
+
+                                    <span class="registration-section-icon">
+                                        <i class="bi bi-person-vcard"></i>
+                                    </span>
+
+                                    <div>
+                                        <h3>Dati anagrafici</h3>
+
+                                        <p>
+                                            Le informazioni principali
+                                            che identificano il tuo profilo.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <div class="row g-4">
+
+                                    <div class="col-md-6">
+
+                                        <label for="nome"
+                                               class="form-label">
+
+                                            Nome
+
+                                            <span class="required-mark">*</span>
+
+                                        </label>
+
+                                        <input
+                                            id="nome"
+                                            type="text"
+                                            class="form-control"
+                                            th:field="*{nome}"
+                                            placeholder="Inserisci il nome"
+                                            autocomplete="given-name"
+                                            required>
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <label for="cognome"
+                                               class="form-label">
+
+                                            Cognome
+
+                                            <span class="required-mark">*</span>
+
+                                        </label>
+
+                                        <input
+                                            id="cognome"
+                                            type="text"
+                                            class="form-control"
+                                            th:field="*{cognome}"
+                                            placeholder="Inserisci il cognome"
+                                            autocomplete="family-name"
+                                            required>
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <label for="codiceFiscale"
+                                               class="form-label">
+
+                                            Codice fiscale
+
+                                            <span class="required-mark">*</span>
+
+                                        </label>
+
+                                        <input
+                                            id="codiceFiscale"
+                                            type="text"
+                                            class="form-control text-uppercase"
+                                            th:field="*{codiceFiscale}"
+                                            placeholder="RSSMRA..."
+                                            minlength="16"
+                                            maxlength="16"
+                                            autocomplete="off"
+                                            required>
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <label for="dataNascita"
+                                               class="form-label">
+
+                                            Data di nascita
+
+                                            <span class="required-mark">*</span>
+
+                                        </label>
+
+                                        <input
+                                            id="dataNascita"
+                                            type="date"
+                                            class="form-control"
+                                            th:field="*{dataNascita}"
+                                            autocomplete="bday"
+                                            required>
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <label for="luogoNascita"
+                                               class="form-label">
+
+                                            Luogo di nascita
+
+                                            <span class="required-mark">*</span>
+
+                                        </label>
+
+                                        <input
+                                            id="luogoNascita"
+                                            type="text"
+                                            class="form-control"
+                                            th:field="*{luogoNascita}"
+                                            placeholder="Comune di nascita"
+                                            required>
+
+                                    </div>
+
+                                    <div class="col-md-3">
+
+                                        <label for="sesso"
+                                               class="form-label">
+
+                                            Sesso
+
+                                            <span class="required-mark">*</span>
+
+                                        </label>
+
+                                        <select
+                                            id="sesso"
+                                            class="form-select"
+                                            th:field="*{sesso}"
+                                            required>
+
+                                            <option value="">
+                                                Seleziona
+                                            </option>
+
+                                            <option
+                                                th:each="s : ${sessi}"
+                                                th:value="${s}"
+                                                th:text="${s}">
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                    <div class="col-md-3">
+
+                                        <label for="nazionalita"
+                                               class="form-label">
+
+                                            Nazionalità
+
+                                            <span class="required-mark">*</span>
+
+                                        </label>
+
+                                        <input
+                                            id="nazionalita"
+                                            type="text"
+                                            class="form-control"
+                                            th:field="*{nazionalita}"
+                                            placeholder="Italiana"
+                                            autocomplete="country-name"
+                                            required>
+
+                                    </div>
+
+                                </div>
+
+                            </section>
+
+                            <div class="registration-consent">
+
+                                <span class="registration-consent-icon">
+                                    <i class="bi bi-shield-lock"></i>
+                                </span>
+
+                                <p>
+                                    Registrandoti confermi che i dati inseriti
+                                    sono corretti. Potrai modificarli
+                                    successivamente dalla tua area personale.
+                                </p>
+
+                            </div>
+
+                            <div class="registration-actions">
+
+                                <a class="btn btn-outline-secondary"
+                                   th:href="@{/}">
+
+                                    <i class="bi bi-arrow-left"></i>
+
+                                    Torna alla home
+
+                                </a>
+
+                                <button type="submit"
+                                        class="btn btn-primary registration-submit">
+
+                                    Crea account
+
+                                    <i class="bi bi-arrow-right"></i>
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                        <div class="registration-mobile-login d-md-none">
+
+                            Hai già un account?
+
+                            <a th:href="@{/login}">
+                                Accedi
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const passwordInput =
+            document.getElementById("password");
+
+        const passwordToggle =
+            document.getElementById("passwordToggle");
+
+        const passwordToggleIcon =
+            document.getElementById("passwordToggleIcon");
+
+        if (!passwordInput || !passwordToggle || !passwordToggleIcon) {
+            return;
+        }
+
+        passwordToggle.addEventListener("click", function () {
+
+            const visible =
+                passwordInput.type === "text";
+
+            passwordInput.type =
+                visible ? "password" : "text";
+
+            passwordToggleIcon.className =
+                visible
+                    ? "bi bi-eye"
+                    : "bi bi-eye-slash";
+
+            passwordToggle.setAttribute(
+                "aria-label",
+                visible
+                    ? "Mostra password"
+                    : "Nascondi password"
+            );
+
+            passwordToggle.setAttribute(
+                "title",
+                visible
+                    ? "Mostra password"
+                    : "Nascondi password"
+            );
+
+        });
+
+    });
+</script>
+
+</body>
+</html>

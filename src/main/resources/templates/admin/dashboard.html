@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="it"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Dashboard amministrativa | Diario Professionale</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="admin-body">
+
+<div class="admin-shell">
+
+    <aside class="admin-sidebar d-none d-lg-flex">
+
+        <div class="admin-sidebar-header">
+
+            <a class="admin-brand"
+               th:href="@{/dashboard}">
+
+                <span class="admin-brand-mark">
+                    <i class="bi bi-shield-lock-fill"></i>
+                </span>
+
+                <span class="admin-brand-copy">
+                    <strong>Diario</strong>
+                    <small>Amministrazione</small>
+                </span>
+
+            </a>
+
+        </div>
+
+        <nav class="admin-sidebar-nav"
+             aria-label="Navigazione amministrativa">
+
+            <span class="admin-sidebar-label">
+                Panoramica
+            </span>
+
+            <a class="admin-sidebar-link active"
+               th:href="@{/dashboard}">
+
+                <i class="bi bi-grid-1x2-fill"></i>
+                <span>Dashboard</span>
+
+            </a>
+
+            <span class="admin-sidebar-label mt-4">
+                Gestione
+            </span>
+
+            <a class="admin-sidebar-link"
+               th:href="@{/lista}">
+
+                <i class="bi bi-people"></i>
+                <span>Utenti</span>
+
+            </a>
+
+            <a class="admin-sidebar-link"
+               th:href="@{/nuovo}">
+
+                <i class="bi bi-person-plus"></i>
+                <span>Nuovo utente</span>
+
+            </a>
+
+            <a class="admin-sidebar-link"
+               th:href="@{/admin/eventi}">
+
+                <i class="bi bi-journal-text"></i>
+                <span>Eventi</span>
+
+                <small class="admin-sidebar-soon">
+                    Prossimamente
+                </small>
+
+            </a>
+
+        </nav>
+
+        <div class="admin-sidebar-footer">
+
+            <div class="admin-sidebar-user">
+
+                <span class="admin-avatar">
+                    <i class="bi bi-person-gear"></i>
+                </span>
+
+                <div>
+                    <strong th:text="${adminUsername}">
+                        admin
+                    </strong>
+
+                    <small>Amministratore</small>
+                </div>
+
+            </div>
+
+            <form th:action="@{/logout}"
+                  method="post">
+
+                <button type="submit"
+                        class="admin-sidebar-logout">
+
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Logout</span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+    <div class="admin-main">
+
+        <header class="admin-topbar">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <button
+                    class="btn admin-mobile-menu d-lg-none"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#adminMobileSidebar"
+                    aria-controls="adminMobileSidebar"
+                    aria-label="Apri menu">
+
+                    <i class="bi bi-list"></i>
+
+                </button>
+
+                <div>
+
+                    <div class="admin-topbar-eyebrow">
+                        Area amministrativa
+                    </div>
+
+                    <h1 class="admin-topbar-title">
+                        Dashboard
+                    </h1>
+
+                </div>
+
+            </div>
+
+            <div class="dropdown">
+
+                <button
+                    class="btn admin-topbar-user"
+                    id="adminUserMenu"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false">
+
+                    <span class="admin-topbar-avatar">
+                        <i class="bi bi-person-gear"></i>
+                    </span>
+
+                    <span class="d-none d-sm-flex flex-column text-start">
+
+                        <strong th:text="${adminUsername}">
+                            admin
+                        </strong>
+
+                        <small>Amministratore</small>
+
+                    </span>
+
+                    <i class="bi bi-chevron-down"></i>
+
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end shadow border-0 user-dropdown"
+                    aria-labelledby="adminUserMenu">
+
+                    <li>
+                        <a class="dropdown-item"
+                           th:href="@{/}">
+
+                            <i class="bi bi-house me-2"></i>
+                            Sito pubblico
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item"
+                           th:href="@{/lista}">
+
+                            <i class="bi bi-people me-2"></i>
+                            Gestione utenti
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+
+                    <li>
+
+                        <form th:action="@{/logout}"
+                              method="post">
+
+                            <button
+                                type="submit"
+                                class="dropdown-item text-danger">
+
+                                <i class="bi bi-box-arrow-right me-2"></i>
+                                Logout
+
+                            </button>
+
+                        </form>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </header>
+
+        <main class="admin-content">
+
+            <section class="admin-welcome">
+
+                <div>
+
+                    <span class="admin-section-label">
+                        Riepilogo piattaforma
+                    </span>
+
+                    <h2>
+                        Benvenuto,
+                        <span th:text="${adminUsername}">
+                            admin
+                        </span>
+                    </h2>
+
+                    <p>
+                        Controlla utenti, attività registrate e stato generale
+                        del Diario Professionale.
+                    </p>
+
+                </div>
+
+                <a class="btn btn-primary admin-primary-action"
+                   th:href="@{/nuovo}">
+
+                    <i class="bi bi-person-plus"></i>
+                    Nuovo utente
+
+                </a>
+
+            </section>
+
+            <section class="row g-4 mb-4">
+
+                <div class="col-sm-6 col-xl-3">
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-header">
+
+                            <span class="admin-stat-icon admin-stat-blue">
+                                <i class="bi bi-people"></i>
+                            </span>
+
+                            <span class="admin-stat-tag">
+                                Totale
+                            </span>
+
+                        </div>
+
+                        <div class="admin-stat-value"
+                             th:text="${totaleUtenti}">
+                            0
+                        </div>
+
+                        <div class="admin-stat-label">
+                            Utenti registrati
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <div class="col-sm-6 col-xl-3">
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-header">
+
+                            <span class="admin-stat-icon admin-stat-purple">
+                                <i class="bi bi-journal-text"></i>
+                            </span>
+
+                            <span class="admin-stat-tag">
+                                Totale
+                            </span>
+
+                        </div>
+
+                        <div class="admin-stat-value"
+                             th:text="${totaleEventi}">
+                            0
+                        </div>
+
+                        <div class="admin-stat-label">
+                            Eventi registrati
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <div class="col-sm-6 col-xl-3">
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-header">
+
+                            <span class="admin-stat-icon admin-stat-green">
+                                <i class="bi bi-paperclip"></i>
+                            </span>
+
+                            <span class="admin-stat-tag">
+                                Totale
+                            </span>
+
+                        </div>
+
+                        <div class="admin-stat-value"
+                             th:text="${totaleAllegati}">
+                            0
+                        </div>
+
+                        <div class="admin-stat-label">
+                            Allegati caricati
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <div class="col-sm-6 col-xl-3">
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-header">
+
+                            <span class="admin-stat-icon admin-stat-orange">
+                                <i class="bi bi-activity"></i>
+                            </span>
+
+                            <span class="admin-stat-tag">
+                                Media
+                            </span>
+
+                        </div>
+
+                        <div class="admin-stat-value"
+                             th:text="${mediaEventiPerUtente}">
+                            0
+                        </div>
+
+                        <div class="admin-stat-label">
+                            Eventi per utente
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <div class="row g-4">
+
+                <div class="col-xl-8">
+
+                    <section class="admin-panel">
+
+                        <div class="admin-panel-header">
+
+                            <div>
+
+                                <span class="admin-section-label">
+                                    Utenti
+                                </span>
+
+                                <h3>Ultimi utenti registrati</h3>
+
+                            </div>
+
+                            <a th:href="@{/lista}">
+
+                                Vedi tutti
+                                <i class="bi bi-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                        <div th:if="${#lists.isEmpty(ultimiUtenti)}"
+                             class="admin-empty">
+
+                            <span>
+                                <i class="bi bi-person-plus"></i>
+                            </span>
+
+                            <h4>Nessun utente disponibile</h4>
+
+                            <p>
+                                Gli utenti registrati appariranno qui.
+                            </p>
+
+                        </div>
+
+                        <div th:unless="${#lists.isEmpty(ultimiUtenti)}"
+                             class="admin-user-list">
+
+                            <a class="admin-user-row"
+                               th:each="utente : ${ultimiUtenti}"
+                               th:href="@{/admin/utenti/{id}(id=${utente.id})}">
+
+                                <span class="admin-user-avatar">
+
+                                    <span th:text="${#strings.substring(utente.nome, 0, 1)}">
+                                        M
+                                    </span>
+
+                                    <span th:text="${#strings.substring(utente.cognome, 0, 1)}">
+                                        R
+                                    </span>
+
+                                </span>
+
+                                <div class="admin-user-copy">
+
+                                    <strong th:text="${utente.nome + ' ' + utente.cognome}">
+                                        Mario Rossi
+                                    </strong>
+
+                                    <small>
+                                        <span th:text="${utente.email}">
+                                            mario@email.it
+                                        </span>
+
+                                        <span class="admin-user-separator">
+                                            •
+                                        </span>
+
+                                        <span th:text="${'@' + utente.username}">
+                                            @mariorossi
+                                        </span>
+                                    </small>
+
+                                </div>
+
+                                <span class="admin-role-badge"
+                                      th:text="${utente.ruolo}">
+                                    GUEST
+                                </span>
+
+                                <i class="bi bi-chevron-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <div class="col-xl-4">
+
+                    <section class="admin-panel mb-4">
+
+                        <div class="admin-panel-header">
+
+                            <div>
+
+                                <span class="admin-section-label">
+                                    Eventi
+                                </span>
+
+                                <h3>Distribuzione</h3>
+
+                            </div>
+
+                        </div>
+
+                        <div class="admin-distribution">
+
+                            <div class="admin-distribution-row">
+
+                                <span class="admin-distribution-icon admin-stat-purple">
+                                    <i class="bi bi-mortarboard"></i>
+                                </span>
+
+                                <div>
+                                    <strong>Studio</strong>
+                                    <small>Eventi scolastici e universitari</small>
+                                </div>
+
+                                <span th:text="${totaleStudio}">
+                                    0
+                                </span>
+
+                            </div>
+
+                            <div class="admin-distribution-row">
+
+                                <span class="admin-distribution-icon admin-stat-green">
+                                    <i class="bi bi-book"></i>
+                                </span>
+
+                                <div>
+                                    <strong>Formazione</strong>
+                                    <small>Corsi e certificazioni</small>
+                                </div>
+
+                                <span th:text="${totaleFormazione}">
+                                    0
+                                </span>
+
+                            </div>
+
+                            <div class="admin-distribution-row">
+
+                                <span class="admin-distribution-icon admin-stat-orange">
+                                    <i class="bi bi-briefcase"></i>
+                                </span>
+
+                                <div>
+                                    <strong>Esperienze</strong>
+                                    <small>Attività professionali</small>
+                                </div>
+
+                                <span th:text="${totaleEsperienze}">
+                                    0
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <section class="admin-panel">
+
+                        <div class="admin-panel-header">
+
+                            <div>
+
+                                <span class="admin-section-label">
+                                    Collegamenti
+                                </span>
+
+                                <h3>Azioni rapide</h3>
+
+                            </div>
+
+                        </div>
+
+                        <div class="admin-quick-actions">
+
+                            <a th:href="@{/lista}">
+
+                                <span>
+                                    <i class="bi bi-people"></i>
+                                </span>
+
+                                <div>
+                                    <strong>Gestisci utenti</strong>
+                                    <small>Consulta e modifica gli account</small>
+                                </div>
+
+                                <i class="bi bi-chevron-right"></i>
+
+                            </a>
+
+                            <a th:href="@{/nuovo}">
+
+                                <span>
+                                    <i class="bi bi-person-plus"></i>
+                                </span>
+
+                                <div>
+                                    <strong>Crea utente</strong>
+                                    <small>Inserisci una nuova anagrafica</small>
+                                </div>
+
+                                <i class="bi bi-chevron-right"></i>
+
+                            </a>
+
+                            <a th:href="@{/}">
+
+                                <span>
+                                    <i class="bi bi-house"></i>
+                                </span>
+
+                                <div>
+                                    <strong>Sito pubblico</strong>
+                                    <small>Apri la pagina iniziale</small>
+                                </div>
+
+                                <i class="bi bi-chevron-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+<div class="offcanvas offcanvas-start admin-mobile-sidebar"
+     tabindex="-1"
+     id="adminMobileSidebar"
+     aria-labelledby="adminMobileSidebarLabel">
+
+    <div class="offcanvas-header">
+
+        <a class="admin-brand"
+           th:href="@{/dashboard}">
+
+            <span class="admin-brand-mark">
+                <i class="bi bi-shield-lock-fill"></i>
+            </span>
+
+            <span class="admin-brand-copy">
+                <strong>Diario</strong>
+                <small>Amministrazione</small>
+            </span>
+
+        </a>
+
+        <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="offcanvas"
+            aria-label="Chiudi">
+        </button>
+
+    </div>
+
+    <div class="offcanvas-body">
+
+        <nav class="admin-sidebar-nav">
+
+            <a class="admin-sidebar-link active"
+               th:href="@{/dashboard}">
+
+                <i class="bi bi-grid-1x2-fill"></i>
+                Dashboard
+
+            </a>
+
+            <a class="admin-sidebar-link"
+               th:href="@{/lista}">
+
+                <i class="bi bi-people"></i>
+                Utenti
+
+            </a>
+
+            <a class="admin-sidebar-link"
+               th:href="@{/nuovo}">
+
+                <i class="bi bi-person-plus"></i>
+                Nuovo utente
+
+            </a>
+
+        </nav>
+
+    </div>
+
+</div>
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+</html>

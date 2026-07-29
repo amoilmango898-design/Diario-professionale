@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="it"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Il mio profilo | Diario Professionale</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
+
+<body class="app-body">
+
+<div class="app-shell">
+
+    <!-- SIDEBAR DESKTOP -->
+    <aside class="app-sidebar d-none d-lg-flex">
+
+        <div class="app-sidebar-header">
+
+            <a class="app-sidebar-brand"
+               th:href="@{/profilo/dashboard}">
+
+                <span class="app-sidebar-brand-mark">
+                    <i class="bi bi-journal-bookmark-fill"></i>
+                </span>
+
+                <span class="app-sidebar-brand-copy">
+                    <strong>Diario</strong>
+                    <small>Professionale</small>
+                </span>
+
+            </a>
+
+        </div>
+
+        <nav class="app-sidebar-nav"
+             aria-label="Navigazione principale">
+
+            <span class="app-sidebar-label">
+                Area personale
+            </span>
+
+            <a class="app-sidebar-link"
+               th:href="@{/profilo/dashboard}">
+
+                <i class="bi bi-grid-1x2"></i>
+                <span>Dashboard</span>
+
+            </a>
+
+            <a class="app-sidebar-link active"
+               th:href="@{/profilo}">
+
+                <i class="bi bi-person-fill"></i>
+                <span>Il mio profilo</span>
+
+            </a>
+
+            <a class="app-sidebar-link"
+               th:href="@{/profilo/diario}">
+
+                <i class="bi bi-journal-text"></i>
+                <span>Diario professionale</span>
+
+            </a>
+
+            <span class="app-sidebar-label mt-4">
+                Nuovo evento
+            </span>
+
+            <a class="app-sidebar-link"
+               th:href="@{/profilo/diario/studio/nuovo}">
+
+                <i class="bi bi-mortarboard"></i>
+                <span>Studio</span>
+
+            </a>
+
+            <a class="app-sidebar-link"
+               th:href="@{/profilo/diario/formazione/nuovo}">
+
+                <i class="bi bi-book"></i>
+                <span>Formazione</span>
+
+            </a>
+
+            <a class="app-sidebar-link"
+               th:href="@{/profilo/diario/esperienza/nuovo}">
+
+                <i class="bi bi-briefcase"></i>
+                <span>Esperienza</span>
+
+            </a>
+
+        </nav>
+
+        <div class="app-sidebar-footer">
+
+            <div class="app-sidebar-user">
+
+                <span class="app-sidebar-avatar">
+
+                    <span th:text="${#strings.substring(utente.nome, 0, 1)}">
+                        M
+                    </span>
+
+                    <span th:text="${#strings.substring(utente.cognome, 0, 1)}">
+                        R
+                    </span>
+
+                </span>
+
+                <div class="app-sidebar-user-copy">
+
+                    <strong th:text="${utente.nome + ' ' + utente.cognome}">
+                        Mario Rossi
+                    </strong>
+
+                    <small th:text="${'@' + utente.username}">
+                        @mariorossi
+                    </small>
+
+                </div>
+
+            </div>
+
+            <form th:action="@{/logout}"
+                  method="post">
+
+                <button type="submit"
+                        class="app-sidebar-logout">
+
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Logout</span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+    <!-- AREA PRINCIPALE -->
+    <div class="app-main">
+
+        <!-- TOPBAR -->
+        <header class="app-topbar">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <button
+                    class="btn app-mobile-menu d-lg-none"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#mobileSidebar"
+                    aria-controls="mobileSidebar"
+                    aria-label="Apri menu">
+
+                    <i class="bi bi-list"></i>
+
+                </button>
+
+                <div>
+
+                    <div class="app-topbar-eyebrow">
+                        Area personale
+                    </div>
+
+                    <h1 class="app-topbar-title">
+                        Il mio profilo
+                    </h1>
+
+                </div>
+
+            </div>
+
+            <div class="dropdown">
+
+                <button
+                    class="btn app-topbar-user"
+                    id="profileUserMenu"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false">
+
+                    <span class="app-topbar-avatar">
+
+                        <span th:text="${#strings.substring(utente.nome, 0, 1)}">
+                            M
+                        </span>
+
+                        <span th:text="${#strings.substring(utente.cognome, 0, 1)}">
+                            R
+                        </span>
+
+                    </span>
+
+                    <span class="d-none d-sm-flex flex-column text-start">
+
+                        <strong th:text="${utente.nome + ' ' + utente.cognome}">
+                            Mario Rossi
+                        </strong>
+
+                        <small>Utente</small>
+
+                    </span>
+
+                    <i class="bi bi-chevron-down"></i>
+
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end
+                           shadow border-0 user-dropdown"
+                    aria-labelledby="profileUserMenu">
+
+                    <li>
+                        <a class="dropdown-item"
+                           th:href="@{/profilo/dashboard}">
+
+                            <i class="bi bi-grid me-2"></i>
+                            Dashboard
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item"
+                           th:href="@{/profilo/diario}">
+
+                            <i class="bi bi-journal-text me-2"></i>
+                            Diario professionale
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+
+                    <li>
+
+                        <form th:action="@{/logout}"
+                              method="post">
+
+                            <button
+                                type="submit"
+                                class="dropdown-item text-danger">
+
+                                <i class="bi bi-box-arrow-right me-2"></i>
+                                Logout
+
+                            </button>
+
+                        </form>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </header>
+
+        <main class="app-content">
+
+            <!-- MESSAGGIO SUCCESSO -->
+            <div th:if="${successo}"
+                 class="alert alert-success profile-alert"
+                 role="alert">
+
+                <i class="bi bi-check-circle-fill"></i>
+
+                <span th:text="${successo}">
+                    Profilo aggiornato correttamente.
+                </span>
+
+            </div>
+
+            <!-- INTESTAZIONE PROFILO -->
+            <section class="profile-hero">
+
+                <div class="profile-identity">
+
+                    <span class="profile-avatar-large">
+
+                        <span th:text="${#strings.substring(utente.nome, 0, 1)}">
+                            M
+                        </span>
+
+                        <span th:text="${#strings.substring(utente.cognome, 0, 1)}">
+                            R
+                        </span>
+
+                    </span>
+
+                    <div class="profile-identity-copy">
+
+                        <span class="profile-section-label">
+                            Profilo personale
+                        </span>
+
+                        <h2 th:text="${utente.nome + ' ' + utente.cognome}">
+                            Mario Rossi
+                        </h2>
+
+                        <div class="profile-username">
+
+                            <i class="bi bi-at"></i>
+
+                            <span th:text="${utente.username}">
+                                mariorossi
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-hero-actions">
+
+                    <a class="btn btn-outline-primary"
+                       th:href="@{/profilo/diario}">
+
+                        <i class="bi bi-journal-text"></i>
+                        Apri il diario
+
+                    </a>
+
+                    <a class="btn btn-primary"
+                       th:href="@{/profilo/modifica}">
+
+                        <i class="bi bi-pencil-square"></i>
+                        Modifica profilo
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <div class="row g-4">
+
+                <!-- DATI PERSONALI -->
+                <div class="col-xl-8">
+
+                    <section class="profile-panel">
+
+                        <div class="profile-panel-header">
+
+                            <div>
+
+                                <span class="profile-section-label">
+                                    Informazioni
+                                </span>
+
+                                <h3>Dati personali</h3>
+
+                            </div>
+
+                            <span class="profile-status-badge">
+
+                                <i class="bi bi-check-circle-fill"></i>
+                                Profilo attivo
+
+                            </span>
+
+                        </div>
+
+                        <div class="profile-data-grid">
+
+                            <article class="profile-data-item">
+
+                                <span class="profile-data-icon">
+                                    <i class="bi bi-envelope"></i>
+                                </span>
+
+                                <div>
+
+                                    <small>Email</small>
+
+                                    <strong th:text="${utente.email}">
+                                        mario@email.it
+                                    </strong>
+
+                                </div>
+
+                            </article>
+
+                            <article class="profile-data-item">
+
+                                <span class="profile-data-icon">
+                                    <i class="bi bi-person-badge"></i>
+                                </span>
+
+                                <div>
+
+                                    <small>Codice fiscale</small>
+
+                                    <strong class="text-uppercase"
+                                            th:text="${utente.codiceFiscale}">
+                                        RSSMRA90A01H501Z
+                                    </strong>
+
+                                </div>
+
+                            </article>
+
+                            <article class="profile-data-item">
+
+                                <span class="profile-data-icon">
+                                    <i class="bi bi-calendar-event"></i>
+                                </span>
+
+                                <div>
+
+                                    <small>Data di nascita</small>
+
+                                    <strong
+                                        th:text="${#temporals.format(
+                                            utente.dataNascita,
+                                            'dd/MM/yyyy'
+                                        )}">
+                                        01/01/1990
+                                    </strong>
+
+                                </div>
+
+                            </article>
+
+                            <article class="profile-data-item">
+
+                                <span class="profile-data-icon">
+                                    <i class="bi bi-geo-alt"></i>
+                                </span>
+
+                                <div>
+
+                                    <small>Luogo di nascita</small>
+
+                                    <strong th:text="${utente.luogoNascita}">
+                                        Roma
+                                    </strong>
+
+                                </div>
+
+                            </article>
+
+                            <article class="profile-data-item">
+
+                                <span class="profile-data-icon">
+                                    <i class="bi bi-person"></i>
+                                </span>
+
+                                <div>
+
+                                    <small>Sesso</small>
+
+                                    <strong th:text="${utente.sesso}">
+                                        M
+                                    </strong>
+
+                                </div>
+
+                            </article>
+
+                            <article class="profile-data-item">
+
+                                <span class="profile-data-icon">
+                                    <i class="bi bi-globe-europe-africa"></i>
+                                </span>
+
+                                <div>
+
+                                    <small>Nazionalità</small>
+
+                                    <strong th:text="${utente.nazionalita}">
+                                        Italiana
+                                    </strong>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <!-- COLONNA DESTRA -->
+                <div class="col-xl-4">
+
+                    <section class="profile-panel mb-4">
+
+                        <div class="profile-panel-header">
+
+                            <div>
+
+                                <span class="profile-section-label">
+                                    Account
+                                </span>
+
+                                <h3>Dati di accesso</h3>
+
+                            </div>
+
+                        </div>
+
+                        <div class="profile-account-list">
+
+                            <div class="profile-account-row">
+
+                                <span>
+                                    Username
+                                </span>
+
+                                <strong th:text="${utente.username}">
+                                    mariorossi
+                                </strong>
+
+                            </div>
+
+                            <div class="profile-account-row">
+
+                                <span>
+                                    Ruolo
+                                </span>
+
+                                <span class="profile-role-badge"
+                                      th:text="${utente.ruolo}">
+                                    GUEST
+                                </span>
+
+                            </div>
+
+                            <div class="profile-account-row">
+
+                                <span>
+                                    Password
+                                </span>
+
+                                <strong class="profile-password">
+                                    ••••••••••••
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <div class="profile-account-footer">
+
+                            <a th:href="@{/profilo/modifica}">
+
+                                <i class="bi bi-shield-lock"></i>
+                                Modifica dati di accesso
+
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                    <section class="profile-panel">
+
+                        <div class="profile-panel-header">
+
+                            <div>
+
+                                <span class="profile-section-label">
+                                    Collegamenti
+                                </span>
+
+                                <h3>Azioni rapide</h3>
+
+                            </div>
+
+                        </div>
+
+                        <div class="profile-quick-links">
+
+                            <a th:href="@{/profilo/dashboard}">
+
+                                <span class="profile-quick-icon">
+                                    <i class="bi bi-grid"></i>
+                                </span>
+
+                                <span>
+                                    Torna alla dashboard
+                                </span>
+
+                                <i class="bi bi-chevron-right"></i>
+
+                            </a>
+
+                            <a th:href="@{/profilo/diario}">
+
+                                <span class="profile-quick-icon">
+                                    <i class="bi bi-journal-text"></i>
+                                </span>
+
+                                <span>
+                                    Consulta il diario
+                                </span>
+
+                                <i class="bi bi-chevron-right"></i>
+
+                            </a>
+
+                            <a th:href="@{/profilo/diario/esperienza/nuovo}">
+
+                                <span class="profile-quick-icon">
+                                    <i class="bi bi-plus-circle"></i>
+                                </span>
+
+                                <span>
+                                    Aggiungi un evento
+                                </span>
+
+                                <i class="bi bi-chevron-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- SIDEBAR MOBILE -->
+<div class="offcanvas offcanvas-start app-mobile-sidebar"
+     tabindex="-1"
+     id="mobileSidebar"
+     aria-labelledby="mobileSidebarLabel">
+
+    <div class="offcanvas-header">
+
+        <a class="app-sidebar-brand"
+           th:href="@{/profilo/dashboard}">
+
+            <span class="app-sidebar-brand-mark">
+                <i class="bi bi-journal-bookmark-fill"></i>
+            </span>
+
+            <span class="app-sidebar-brand-copy">
+                <strong>Diario</strong>
+                <small>Professionale</small>
+            </span>
+
+        </a>
+
+        <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="offcanvas"
+            aria-label="Chiudi">
+        </button>
+
+    </div>
+
+    <div class="offcanvas-body">
+
+        <nav class="app-sidebar-nav">
+
+            <a class="app-sidebar-link"
+               th:href="@{/profilo/dashboard}">
+
+                <i class="bi bi-grid-1x2"></i>
+                Dashboard
+
+            </a>
+
+            <a class="app-sidebar-link active"
+               th:href="@{/profilo}">
+
+                <i class="bi bi-person-fill"></i>
+                Il mio profilo
+
+            </a>
+
+            <a class="app-sidebar-link"
+               th:href="@{/profilo/diario}">
+
+                <i class="bi bi-journal-text"></i>
+                Diario professionale
+
+            </a>
+
+            <span class="app-sidebar-label mt-4">
+                Nuovo evento
+            </span>
+
+            <a class="app-sidebar-link"
+               th:href="@{/profilo/diario/studio/nuovo}">
+
+                <i class="bi bi-mortarboard"></i>
+                Studio
+
+            </a>
+
+            <a class="app-sidebar-link"
+               th:href="@{/profilo/diario/formazione/nuovo}">
+
+                <i class="bi bi-book"></i>
+                Formazione
+
+            </a>
+
+            <a class="app-sidebar-link"
+               th:href="@{/profilo/diario/esperienza/nuovo}">
+
+                <i class="bi bi-briefcase"></i>
+                Esperienza
+
+            </a>
+
+        </nav>
+
+    </div>
+
+</div>
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+</html>

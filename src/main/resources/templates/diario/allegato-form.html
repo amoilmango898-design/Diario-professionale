@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Modifica allegato | Diario Professionale</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="app-body">
+
+<div class="app-shell">
+
+    <aside class="app-sidebar d-none d-lg-flex">
+
+        <div class="app-sidebar-header">
+            <a class="app-sidebar-brand"
+               th:href="@{/profilo/dashboard}">
+
+                <span class="app-sidebar-brand-mark">
+                    <i class="bi bi-journal-bookmark-fill"></i>
+                </span>
+
+                <span class="app-sidebar-brand-copy">
+                    <strong>Diario</strong>
+                    <small>Professionale</small>
+                </span>
+            </a>
+        </div>
+
+        <nav class="app-sidebar-nav"
+             aria-label="Navigazione principale">
+
+            <span class="app-sidebar-label">
+                Area personale
+            </span>
+
+            <a class="app-sidebar-link"
+               th:href="@{/profilo/dashboard}">
+                <i class="bi bi-grid-1x2"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a class="app-sidebar-link"
+               th:href="@{/profilo}">
+                <i class="bi bi-person"></i>
+                <span>Il mio profilo</span>
+            </a>
+
+            <a class="app-sidebar-link active"
+               th:href="@{/profilo/diario}">
+                <i class="bi bi-journal-text"></i>
+                <span>Diario professionale</span>
+            </a>
+
+            <span class="app-sidebar-label mt-4">
+                Nuovo evento
+            </span>
+
+            <a class="app-sidebar-link"
+               th:href="@{/profilo/diario/studio/nuovo}">
+                <i class="bi bi-mortarboard"></i>
+                <span>Studio</span>
+            </a>
+
+            <a class="app-sidebar-link"
+               th:href="@{/profilo/diario/formazione/nuovo}">
+                <i class="bi bi-book"></i>
+                <span>Formazione</span>
+            </a>
+
+            <a class="app-sidebar-link"
+               th:href="@{/profilo/diario/esperienza/nuovo}">
+                <i class="bi bi-briefcase"></i>
+                <span>Esperienza</span>
+            </a>
+
+        </nav>
+
+        <div class="app-sidebar-footer">
+
+            <div class="app-sidebar-user">
+
+                <span class="app-sidebar-avatar">
+                    <span th:text="${#strings.substring(utente.nome, 0, 1)}">M</span>
+                    <span th:text="${#strings.substring(utente.cognome, 0, 1)}">R</span>
+                </span>
+
+                <div class="app-sidebar-user-copy">
+
+                    <strong th:text="${utente.nome + ' ' + utente.cognome}">
+                        Mario Rossi
+                    </strong>
+
+                    <small th:text="${'@' + utente.username}">
+                        @mariorossi
+                    </small>
+
+                </div>
+            </div>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit"
+                        class="app-sidebar-logout">
+
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Logout</span>
+
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
+
+    <div class="app-main">
+
+        <header class="app-topbar">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <button
+                    class="btn app-mobile-menu d-lg-none"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#mobileSidebar"
+                    aria-controls="mobileSidebar"
+                    aria-label="Apri menu">
+
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div>
+                    <div class="app-topbar-eyebrow">
+                        Diario professionale
+                    </div>
+
+                    <h1 class="app-topbar-title">
+                        Modifica allegato
+                    </h1>
+                </div>
+
+            </div>
+
+            <div class="dropdown">
+
+                <button
+                    class="btn app-topbar-user"
+                    id="attachmentUserMenu"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false">
+
+                    <span class="app-topbar-avatar">
+                        <span th:text="${#strings.substring(utente.nome, 0, 1)}">M</span>
+                        <span th:text="${#strings.substring(utente.cognome, 0, 1)}">R</span>
+                    </span>
+
+                    <span class="d-none d-sm-flex flex-column text-start">
+
+                        <strong th:text="${utente.nome + ' ' + utente.cognome}">
+                            Mario Rossi
+                        </strong>
+
+                        <small>Utente</small>
+
+                    </span>
+
+                    <i class="bi bi-chevron-down"></i>
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end shadow border-0 user-dropdown"
+                    aria-labelledby="attachmentUserMenu">
+
+                    <li>
+                        <a class="dropdown-item"
+                           th:href="@{/profilo/dashboard}">
+                            <i class="bi bi-grid me-2"></i>
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item"
+                           th:href="@{/profilo}">
+                            <i class="bi bi-person me-2"></i>
+                            Il mio profilo
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item"
+                           th:href="@{/profilo/diario}">
+                            <i class="bi bi-journal-text me-2"></i>
+                            Diario professionale
+                        </a>
+                    </li>
+
+                    <li><hr class="dropdown-divider"></li>
+
+                    <li>
+                        <form th:action="@{/logout}" method="post">
+                            <button type="submit"
+                                    class="dropdown-item text-danger">
+
+                                <i class="bi bi-box-arrow-right me-2"></i>
+                                Logout
+                            </button>
+                        </form>
+                    </li>
+
+                </ul>
+            </div>
+
+        </header>
+
+        <main class="app-content">
+
+            <div class="attachment-form-heading">
+
+                <div>
+
+                    <span class="attachment-form-eyebrow">
+                        <i class="bi bi-paperclip"></i>
+                        Allegato evento
+                    </span>
+
+                    <h2>Modifica allegato</h2>
+
+                    <p>
+                        Aggiorna titolo e descrizione oppure sostituisci
+                        il file già caricato.
+                    </p>
+
+                </div>
+
+                <a class="attachment-form-back"
+                   th:href="@{/profilo/diario/{id}(id=${allegato.evento.id})}">
+
+                    <i class="bi bi-arrow-left"></i>
+                    Torna all’evento
+
+                </a>
+
+            </div>
+
+            <div th:if="${errore}"
+                 class="alert alert-danger attachment-form-alert"
+                 role="alert">
+
+                <i class="bi bi-exclamation-circle-fill"></i>
+                <span th:text="${errore}">
+                    Si è verificato un errore.
+                </span>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-xl-8">
+
+                    <form
+                        class="attachment-form-card"
+                        th:action="@{/profilo/diario/allegati/{id}/modifica(id=${allegato.id})}"
+                        method="post"
+                        enctype="multipart/form-data">
+
+                        <section class="attachment-form-section">
+
+                            <div class="attachment-form-section-heading">
+
+                                <span class="attachment-form-section-icon">
+                                    <i class="bi bi-pencil-square"></i>
+                                </span>
+
+                                <div>
+                                    <h3>Informazioni allegato</h3>
+                                    <p>Modifica titolo e descrizione del documento.</p>
+                                </div>
+
+                            </div>
+
+                            <div class="row g-4">
+
+                                <div class="col-12">
+
+                                    <label for="titolo"
+                                           class="form-label">
+
+                                        Titolo
+
+                                        <span class="required-mark">*</span>
+
+                                    </label>
+
+                                    <input
+                                        id="titolo"
+                                        name="titolo"
+                                        type="text"
+                                        class="form-control"
+                                        th:value="${allegato.titolo}"
+                                        maxlength="150"
+                                        placeholder="Es. Certificato finale"
+                                        required>
+
+                                </div>
+
+                                <div class="col-12">
+
+                                    <label for="descrizione"
+                                           class="form-label">
+
+                                        Descrizione
+
+                                    </label>
+
+                                    <textarea
+                                        id="descrizione"
+                                        name="descrizione"
+                                        class="form-control"
+                                        rows="5"
+                                        maxlength="500"
+                                        placeholder="Descrizione facoltativa"
+                                        th:text="${allegato.descrizione}"></textarea>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                        <section class="attachment-form-section">
+
+                            <div class="attachment-form-section-heading">
+
+                                <span class="attachment-form-section-icon attachment-file-icon">
+                                    <i class="bi bi-file-earmark-arrow-up"></i>
+                                </span>
+
+                                <div>
+                                    <h3>Sostituzione file</h3>
+
+                                    <p>
+                                        Carica un nuovo file solo quando vuoi sostituire quello attuale.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <label for="file"
+                                   class="form-label">
+
+                                Nuovo file
+
+                            </label>
+
+                            <input
+                                id="file"
+                                name="file"
+                                type="file"
+                                class="form-control"
+                                accept=".pdf,.jpg,.jpeg,.png">
+
+                            <div class="form-text mt-2">
+                                Lascia vuoto per mantenere il file attuale.
+                                Formati ammessi: PDF, JPG e PNG. Massimo 10 MB.
+                            </div>
+
+                        </section>
+
+                        <div class="attachment-form-note">
+
+                            <i class="bi bi-info-circle"></i>
+
+                            <p>
+                                La sostituzione del file mantiene titolo,
+                                descrizione e collegamento all’evento.
+                            </p>
+
+                        </div>
+
+                        <div class="attachment-form-actions">
+
+                            <a class="btn btn-outline-secondary"
+                               th:href="@{/profilo/diario/{id}(id=${allegato.evento.id})}">
+
+                                <i class="bi bi-x-lg"></i>
+                                Annulla
+
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary attachment-form-submit">
+
+                                <i class="bi bi-check-lg"></i>
+                                Salva modifiche
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="col-xl-4">
+
+                    <section class="attachment-current-card">
+
+                        <div class="attachment-current-header">
+
+                            <div>
+                                <span class="attachment-form-eyebrow">
+                                    Documento
+                                </span>
+
+                                <h3>File attuale</h3>
+                            </div>
+
+                            <span class="attachment-current-badge">
+                                <i class="bi bi-check-circle-fill"></i>
+                                Caricato
+                            </span>
+
+                        </div>
+
+                        <div class="attachment-current-preview">
+
+                            <span class="attachment-current-icon">
+                                <i class="bi bi-file-earmark-text"></i>
+                            </span>
+
+                            <a
+                                th:href="@{/profilo/diario/allegati/{id}/visualizza(id=${allegato.id})}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                th:text="${allegato.nomeFileOriginale}">
+
+                                documento.pdf
+
+                            </a>
+
+                            <small th:text="${allegato.tipoFile}">
+                                application/pdf
+                            </small>
+
+                        </div>
+
+                        <div class="attachment-current-meta">
+
+                            <div>
+
+                                <span>Dimensione</span>
+
+                                <strong th:text="${allegato.dimensione != null
+                                    ? #numbers.formatDecimal(allegato.dimensione / 1024.0, 1, 1) + ' KB'
+                                    : 'Non disponibile'}">
+                                    250,0 KB
+                                </strong>
+
+                            </div>
+
+                            <div>
+
+                                <span>Caricato il</span>
+
+                                <strong th:text="${#temporals.format(
+                                    allegato.dataCaricamento,
+                                    'dd/MM/yyyy HH:mm'
+                                )}">
+                                    28/07/2026 10:30
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <a class="btn btn-outline-primary w-100 attachment-open-button"
+                           th:href="@{/profilo/diario/allegati/{id}/visualizza(id=${allegato.id})}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            <i class="bi bi-box-arrow-up-right"></i>
+                            Apri file
+
+                        </a>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- SIDEBAR MOBILE -->
+<div class="offcanvas offcanvas-start app-mobile-sidebar"
+     tabindex="-1"
+     id="mobileSidebar"
+     aria-labelledby="mobileSidebarLabel">
+
+    <div class="offcanvas-header">
+
+        <a class="app-sidebar-brand"
+           th:href="@{/profilo/dashboard}">
+
+            <span class="app-sidebar-brand-mark">
+                <i class="bi bi-journal-bookmark-fill"></i>
+            </span>
+
+            <span class="app-sidebar-brand-copy">
+                <strong>Diario</strong>
+                <small>Professionale</small>
+            </span>
+        </a>
+
+        <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="offcanvas"
+            aria-label="Chiudi">
+        </button>
+
+    </div>
+
+    <div class="offcanvas-body">
+
+        <nav class="app-sidebar-nav">
+
+            <a class="app-sidebar-link"
+               th:href="@{/profilo/dashboard}">
+                <i class="bi bi-grid-1x2"></i>
+                Dashboard
+            </a>
+
+            <a class="app-sidebar-link"
+               th:href="@{/profilo}">
+                <i class="bi bi-person"></i>
+                Il mio profilo
+            </a>
+
+            <a class="app-sidebar-link active"
+               th:href="@{/profilo/diario}">
+                <i class="bi bi-journal-text"></i>
+                Diario professionale
+            </a>
+
+            <span class="app-sidebar-label mt-4">
+                Nuovo evento
+            </span>
+
+            <a class="app-sidebar-link"
+               th:href="@{/profilo/diario/studio/nuovo}">
+                <i class="bi bi-mortarboard"></i>
+                Studio
+            </a>
+
+            <a class="app-sidebar-link"
+               th:href="@{/profilo/diario/formazione/nuovo}">
+                <i class="bi bi-book"></i>
+                Formazione
+            </a>
+
+            <a class="app-sidebar-link"
+               th:href="@{/profilo/diario/esperienza/nuovo}">
+                <i class="bi bi-briefcase"></i>
+                Esperienza
+            </a>
+
+        </nav>
+
+    </div>
+
+</div>
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+</html>
